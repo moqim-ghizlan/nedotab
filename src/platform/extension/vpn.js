@@ -13,6 +13,7 @@ import {
   MESSAGES,
   POLITIQUE_WEBRTC,
   raisonNonControlable,
+  REVEIL_VPN,
   reglageControlable,
   suivreDemande,
 } from "../../core/vpnProxy.js";
@@ -136,6 +137,15 @@ export function creerVpn({ chromeApi = globalThis.chrome, maintenant = Date.now 
     return demander ? !!(await chromeApi.permissions.request(ORIGINES)) : false;
   }
 
+  /** The worker must be awake to give the password (Chrome does not wake it for that). */
+  async function reveillerWorker() {
+    try {
+      await chromeApi.runtime.sendMessage({ type: REVEIL_VPN });
+    } catch {
+      /* called from the worker itself (already awake), or no worker (tests) */
+    }
+  }
+
   /** @returns {Promise<{ok: true} | {ok: false, raison: string}>} */
   async function activer({ incognito, demanderPermission = true } = {}) {
     const e = await lire();
@@ -149,6 +159,7 @@ export function creerVpn({ chromeApi = globalThis.chrome, maintenant = Date.now 
     const avecIncognito = incognito ?? e.incognito;
     if (avecIncognito && !(await incognitoAutorise()))
       return { ok: false, raison: MESSAGES.incognito };
+    await reveillerWorker();
     const value = valeurProxy(e.regles, e.acces, configProxy);
     await chromeApi.proxy.settings.set({ value, scope: "regular" });
     if (avecIncognito) await chromeApi.proxy.settings.set({ value, scope: "incognito_persistent" });

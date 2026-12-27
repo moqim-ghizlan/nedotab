@@ -7,6 +7,9 @@
 /** Local storage key (chrome.storage.local): never part of the synced document. */
 export const CLE_VPN = "nedotab:vpn";
 
+/** Message that wakes the background worker before the proxy is set. */
+export const REVEIL_VPN = "vpn:reveil";
+
 /** Refused identifiers: more than this many answers within the window means "refused". */
 export const ECHECS_MAX = 3;
 export const FENETRE_ECHECS_MS = 20_000;
