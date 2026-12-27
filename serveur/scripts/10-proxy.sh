@@ -18,7 +18,9 @@ MODELE="$(dirname "$(readlink -f "$0")")/../proxy/squid.conf.modele"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y squid apache2-utils certbot
+# squid-openssl, pas squid : la version GnuTLS n'envoie pas le certificat intermédiaire et Chrome
+# refuse alors le proxy (ERR_PROXY_CERTIFICATE_INVALID).
+apt-get install -y -o Dpkg::Options::="--force-confold" squid-openssl apache2-utils certbot
 
 # Pare-feu système : 80 (certificat seulement) et 443 (proxy)
 ufw allow 80/tcp comment 'Certificat Lets Encrypt'
