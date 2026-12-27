@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## [7.3.3] - 2026-12-27
+
+### Corrigé
+
+- **VPN du navigateur** : l'extension se réveille pour donner le mot de passe au serveur, et reste éveillée tant que le VPN est actif. Avant, si Chrome l'avait mise en veille, aucun site ne chargeait.
+- **Serveur VPN** : le certificat est envoyé en entier (`squid-openssl`). Certains ordinateurs refusaient la connexion (`ERR_PROXY_CERTIFICATE_INVALID`).
+
 ## [7.3.2] - 2026-11-16
 
 ### Corrigé
