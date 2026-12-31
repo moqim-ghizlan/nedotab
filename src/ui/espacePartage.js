@@ -7,6 +7,7 @@ import {
   titreDe,
   PAGE_ELEMENTS,
   apercu,
+  apercuLignes,
   creerElement,
   detecterType,
   estPlein,
@@ -442,7 +443,9 @@ export function creerEspacePartage({
         }),
       );
     } else {
-      texte.append(el("span", { class: "partage-apercu", texte: apercu(e.contenu) }));
+      texte.append(
+        el("span", { class: "partage-apercu partage-apercu--note", texte: apercuLignes(e.contenu) }),
+      );
     }
     // A title written by the user (not the automatic one) goes first, the description last.
     if (!(brut.chiffre && (verrouille || clair?.corrompu))) {

@@ -107,6 +107,18 @@ export function apercu(texte, max = APERCU_CARACTERES) {
   return signes.length <= max ? propre : `${signes.slice(0, max - 1).join("").trimEnd()}…`;
 }
 
+/** Like `apercu`, but the line breaks are kept (at most one blank line in a row): for a note. */
+export function apercuLignes(texte, max = APERCU_CARACTERES) {
+  const propre = String(texte ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  const signes = [...propre];
+  return signes.length <= max ? propre : `${signes.slice(0, max - 1).join("").trimEnd()}…`;
+}
+
 const cleDoublon = (type, contenu) =>
   type === "lien" ? `lien:${(urlSure(contenu) ?? contenu).toLowerCase().replace(/\/$/, "")}` : `texte:${String(contenu).trim()}`;
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   LIMITE_CARACTERES,
   apercu,
+  apercuLignes,
   creerElement,
   detecterType,
   exporterElements,
@@ -63,6 +64,13 @@ describe("éléments", () => {
     expect(a.endsWith("…")).toBe(true);
     expect(a).not.toContain("�");
     expect(apercu("court")).toBe("court");
+  });
+
+  it("aperçu d'une note : les retours à la ligne sont gardés", () => {
+    expect(apercuLignes("  un  test \r\npour\n\n\n\nvoir\n")).toBe("un test\npour\n\nvoir");
+    const a = apercuLignes("😀\n".repeat(50), 10);
+    expect([...a].length).toBeLessThanOrEqual(10);
+    expect(a.endsWith("…")).toBe(true);
   });
   it("doublon : même lien (à la casse et au / final près) ou même texte", () => {
     const liste = [
