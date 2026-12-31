@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## [Non publié]
+
+### Corrigé
+
+- **Espace de partage** : une note de plusieurs lignes garde ses retours à la ligne dans sa carte (10 lignes au plus), au lieu d'être affichée d'un seul tenant.
+
 ## [7.3.3] - 2026-12-27
 
 ### Corrigé

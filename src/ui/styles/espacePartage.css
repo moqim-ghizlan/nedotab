@@ -737,6 +737,10 @@ li.partage-carte--erreur:not(.partage-carte--fichier) {
   color: var(--texte);
   line-height: 1.45;
 }
+/* A note keeps its line breaks: more lines than the other previews. */
+.partage-apercu--note {
+  -webkit-line-clamp: 10;
+}
 .partage-titre + .partage-apercu {
   color: var(--texte-secondaire);
 }

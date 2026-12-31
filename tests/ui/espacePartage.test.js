@@ -67,6 +67,14 @@ const el_ = (over) => ({
 });
 
 describe("panneau de l'espace de partage (V4.24)", () => {
+  it("une note de plusieurs lignes garde ses retours à la ligne", async () => {
+    const { p } = monter({ elements: [el_({ contenu: "un\ndeux\ntrois" })] });
+    p.ouvrir();
+    await attendre();
+    await attendre();
+    expect(p.panneau.querySelector(".partage-apercu").textContent).toBe("un\ndeux\ntrois");
+  });
+
   it("le bouton n'apparaît que si le compte est utilisable", () => {
     const { p } = monter({ disponible: false });
     expect(p.bouton.hidden).toBe(true);
